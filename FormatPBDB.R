@@ -960,33 +960,41 @@ dim(post)
 #       (ii) Echinoderms: Subphyla for echinoderms are largely informal, often 
 #            paraphyletic, and an area of much debate. For consistency, using 
 #            following until better resolved, which elevates unranked clades 
-#            Asterozoa, Echinozoa, Blastozoa (including Crinozoa) to subphylum 
-#            status, and elevates Eleutherozoa and Pelmatozoa to unranked clades
+#            Asterozoa, Echinozoa, Blastozoa (including Crinozoa) to subphylum
+#            status, and elevates Eleutherozoa and Pelmatozoa to unranked
+#            clades. Note this is also largely consistent with the
+#            phylogenetically standardized echinoderm tree of life in Wright, et
+#            al. (2026, in revision).
 
-#            (1) Asterozoa (classes Asteroidea, Ophiuroidea, Somasteroidea, and 
-#                Stenuroidea)
+#            (1) Asterozoa (classes Asteroidea, Ophiuroidea, Somasteroidea, with 
+#                Stenuroidea reranked as order within Asteroidea, following 
+#                Wright, et al. 2026 in revision).
             
 #            (2) Echinozoa (classes Echinoidea, Holothuroidea [including 
 #                Ophiocistioidea])
 
 #            (3) Blastozoa  (classes Blastoidea, Parablastoidea, Paracrinoidea, 
-#                Soluta, and Crinoidea plus paraphyletic-to-polyphyletic
-#                informal classes 'diploporita', 'eocrinoidea' (downranking
-#                Lepidocystoidea as suborder within Imbricata), 'rhombifera' and
-#                treating class Coronoidea as subclass within blastoids, with
-#                order Coronata). Eocrinoids come in elliptical and flattened
-#                thecal forms. To propagate sizes (shapes) properly, creating
-#                "orders" UNCERTAIN-Flat and UNCERTAIN-Round, when the shape is
-#                known. Following Waters and Macurda (2026), treating
-#                polyphyletic Spiraculata as informal infraclass 'spiriculates'
-#                with superorders Stomatoblastida and Tubuloblastida and
-#                fissiculates elevated to superorder Fissiculata.
+#                and Crinoidea plus paraphyletic-to-polyphyletic informal
+#                classes 'diploporita', 'eocrinoidea' (downranking
+#                Lepidocystoidea as order, synonymous with Imbricata),
+#                'rhombifera' and treating class Coronoidea as subclass within
+#                blastoids, with order Coronata). Eocrinoids come in elliptical
+#                and flattened thecal forms. To propagate sizes (shapes)
+#                properly, creating "orders" UNCERTAIN-Flat and UNCERTAIN-Round,
+#                when the shape is known. Following Waters and Macurda (2026),
+#                treating polyphyletic Spiraculata as informal infraclass
+#                'spiriculates' with superorders Stomatoblastida and
+#                Tubuloblastida and fissiculates elevated to superorder
+#                Fissiculata.
 
 #            (4) Remaining classes (non-radials Stylophora, Cincta, 
-#                Ctenocystoidea and radials Helicoplacoidea, Helicocystoids
-#                [Helicocystis], Edrioasteroidea, and stem echinoderm
-#                Ctenoimbricata) are placed in informal subphylum 'stem
-#                echinoderms'. Cyclocystoidea are placed in subphylum UNCERTAIN
+#                Ctenocystoidea, and Soluta, and radials Helicoplacoidea,
+#                Helicocystoids [Helicocystis], Edrioasteroidea, and stem
+#                echinoderm Ctenoimbricata) are placed in informal subphylum
+#                'stem echinoderms'. Cyclocystoidea are placed in subphylum
+#                UNCERTAIN. (Note Colin Sumrall considers solutes stem
+#                blastozoans, but deferring to Wright, et al., 2026 in
+#                revision).
 
 #  k. For tetrapods, do not use the larger fish-inclusive Dipnotetrapodomorpha
 #     as subclass (and Dipnomorpha for class). Instead, use subclass Theria
@@ -1518,7 +1526,7 @@ dim(post)
 #     j.s.s. of subclass Hydroidolina.
 
 # bb. Use traditional order Stromatocystitida for Stromatocystitidae (instead 
-#     of UNCERTAIN).
+#     of UNCERTAIN). Rerank suborder Edrioblastoidina as order Edrioblastoida.
 
 # bc. For extant tunicates (and higher taxonomy for extinct ones), use taxonomy 
 #     from WoRMS.
@@ -1535,6 +1543,11 @@ dim(post)
 
 # bg. Treat order Protoconodontida as j.s.s. of unranked clade Protoconodonta 
 #     (ranked as a class), using both names (despite redundancy).
+
+# bh. Treat unranked clade Astacida as a section (including superfamilies 
+#     Astacoidea, Parastacoidea, and Protastacoidea) and unranked clade Homarida
+#     as a section (including Enoplometopoidea, Nephropoidea, Stenochiroidea,
+#     and genus Trentastacus).
 
 # (6) Run code in "IDBadHigherTaxa.R" to identify taxa that are not consistently
 #     parented, such as a family in my database parented to a superfamily that
