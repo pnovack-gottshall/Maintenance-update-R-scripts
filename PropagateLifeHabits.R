@@ -111,8 +111,8 @@
 #     BulkFeeder, Carnivore, FeedingAboveImm, FeedingAbovePrimary, 
 #     FeedingWithinImm, FeedingWithinPrimary, [FilterDensity field (only used 
 #     with filter-feeding echinoderms)], FilterFeeder, Fluidic, FreeLiving, 
-#     HardSubstratum, Herbivore, Incorporeal, Insubstantial, Lithic, MassFeeder, 
-#     Microbivore, Mobility, ParticleFeeder, RaptorFeeder, 
+#     HardSubstratum, Herbivore, Insubstantial, Lithic, MassFeeder, 
+#     Microbivore, Mobility, Molecule, ParticleFeeder, RaptorFeeder, 
 #     RelFoodStratification, RelStratification, SelfSupport, Sexual, 
 #     SoftSubstratum, SolutionFeeder, Supported, WithinImmediate, WithinPrimary
 
@@ -382,12 +382,12 @@ eco.col <- which(colnames(input) == "AboveImmediate" |
     colnames(input) == "FreeLiving" |
     colnames(input) == "HardSubstratum" |
     colnames(input) == "Herbivore" |
-    colnames(input) == "Incorporeal" |
     colnames(input) == "Insubstantial" |
     colnames(input) == "Lithic" |
     colnames(input) == "MassFeeder" |
     colnames(input) == "Microbivore" |
     colnames(input) == "Mobility" |
+    colnames(input) == "Molecule" |
     colnames(input) == "ParticleFeeder" |
     colnames(input) == "RaptorFeeder" |
     colnames(input) == "RelFoodStratification" |

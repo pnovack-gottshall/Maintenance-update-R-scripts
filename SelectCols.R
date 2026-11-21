@@ -109,8 +109,8 @@ cols <- c("IDNumber", "PBDB_GSG_Number", "Phylum", "Subphylum", "Superclass",
           "BulkFeeder", "Carnivore", "FeedingAboveImm", "FeedingAbovePrimary", 
           "FeedingWithinImm", "FeedingWithinPrimary", "FilterDensity", 
           "FilterFeeder", "Fluidic", "FreeLiving", "HardSubstratum", "Herbivore", 
-          "Incorporeal", "Insubstantial", "Lithic", "MassFeeder", "Microbivore", 
-          "Mobility", "ParticleFeeder", "RaptorFeeder", "RelFoodStratification", 
+          "Insubstantial", "Lithic", "MassFeeder", "Microbivore", "Mobility", 
+          "Molecule", "ParticleFeeder", "RaptorFeeder", "RelFoodStratification", 
           "RelStratification", "SelfSupport", "Sexual", "SoftSubstratum", 
           "SolutionFeeder", "Supported", "WithinImmediate", "WithinPrimary", 
           "Est_AboveImmediate", "Est_AbovePrimary", "Est_AbsFoodStratification", 
@@ -120,8 +120,8 @@ cols <- c("IDNumber", "PBDB_GSG_Number", "Phylum", "Subphylum", "Superclass",
           "Est_FeedingAbovePrimary", "Est_FeedingWithinImm", 
           "Est_FeedingWithinPrimary", "Est_FilterDensity", "Est_FilterFeeder", 
           "Est_Fluidic", "Est_FreeLiving", "Est_HardSubstratum", "Est_Herbivore", 
-          "Est_Incorporeal", "Est_Insubstantial", "Est_Lithic", "Est_MassFeeder", 
-          "Est_Microbivore", "Est_Mobility", "Est_ParticleFeeder", "Est_RaptorFeeder", 
+          "Est_Insubstantial", "Est_Lithic", "Est_MassFeeder", "Est_Microbivore", 
+          "Est_Mobility", "Est_Molecule", "Est_ParticleFeeder", "Est_RaptorFeeder", 
           "Est_RelFoodStratification", "Est_RelStratification", "Est_SelfSupport", 
           "Est_Sexual", "Est_SoftSubstratum", "Est_SolutionFeeder", "Est_Supported",
           "Est_WithinImmediate", "Est_WithinPrimary")
@@ -148,7 +148,7 @@ cols <- c("IDNumber", "PBDB_GSG_Number", "Phylum", "Subphylum", "Class",
           "FeedingAboveImm", "FeedingWithinImm", "AmbientFeeder", 
           "FilterFeeder", "FilterDensity", "AttachmentFeeder", "MassFeeder", 
           "RaptorFeeder", "Autotroph", "Microbivore", "Herbivore", "Carnivore", 
-          "Incorporeal", "SolutionFeeder", "ParticleFeeder", "BulkFeeder")
+          "Molecule", "SolutionFeeder", "ParticleFeeder", "BulkFeeder")
 wh.cols <- match(cols, colnames(all))
 selected <- all[, wh.cols]
 head(selected)
@@ -174,7 +174,7 @@ cols <- c("IDNumber", "PBDB_GSG_Number", "Phylum", "Subphylum", "Class",
           "FeedingWithinPrimary", "FeedingAboveImm", "FeedingWithinImm", 
           "AmbientFeeder", "FilterFeeder", "FilterDensity", "AttachmentFeeder", 
           "MassFeeder", "RaptorFeeder", "Autotroph", "Microbivore", "Herbivore", 
-          "Carnivore", "Incorporeal", "SolutionFeeder", "ParticleFeeder", 
+          "Carnivore", "Molecule", "SolutionFeeder", "ParticleFeeder", 
           "BulkFeeder")
 wh.cols <- match(cols, colnames(all))
 selected <- all[, wh.cols]

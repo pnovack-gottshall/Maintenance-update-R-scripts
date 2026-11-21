@@ -1168,11 +1168,11 @@ write.table(out, file = "PostSizes.tab", quote = FALSE, sep = "\t", row.names = 
 #       the uppermost body surface and RelFoodStrat = 0.
 #
 # (17) Confirm RelFoodStrat and AbsFoodStrat are correct for absorptive feeders,
-# incorporeal feeders, and autotrophs, running each separately (the state = 1,
+# molecule feeders, and autotrophs, running each separately (the state = 1,
 # rest = 0). Sort by RelFoodStrat > AbsStrat > RelStrat > Phylum > Class.
-# Ambient and incorporeal feeders should have RelFoodStrat = 0 and AbsStrat =
+# Ambient and molecule feeders should have RelFoodStrat = 0 and AbsStrat =
 # RelStrat, and no animals should be listed as an autotroph (but animals can be
-# ambient- and/or incorporeal-feeders).
+# ambient- and/or molecule-feeders).
 
 # (18) Confirm RelFoodStrat and AbsFoodStrat are correct for attachment feeders
 # and solution feeders, running each separately (the state = 1, rest = 0). For
