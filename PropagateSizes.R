@@ -374,7 +374,7 @@ better.all.equal <- function(a, b, sig.digits = 2,
 
 ## IDENTIFY HOW ABSOLUTE STRAT DISTANCE WAS CALCULATED, AND PROPAGATE USING SAME
 ## CALCULATION. CALCULATIONS USED INCLUDE 30, 45, & 60 DEGREES, and 25%, 33%,
-## 50%, 67%, 75%, 90%, 200%, and 400%. NOTE USES 3 SIGNIFICANT DIGITS FOR
+## 50%, 67%, 75%, 90%, 200%, 400%, and 500%. NOTE USES 3 SIGNIFICANT DIGITS FOR
 ## IDENTIFYING MATCHES (IN CASE OF INEXACT EQUALITY), BUT OUTPUTS ALL DIGITS,
 ## AND 'NA' IF NO MATCH)
 # target = life habit data frame for target taxon to be estimated
@@ -461,11 +461,16 @@ seq.AbsStratDist <- rep(seq.int(AbsStratDist.text), 2)
 scale.end <- length(scales)
 # Choose what rank to end searching for relatives for AbsStratDist? (order)
 AbsStratDist.scale.end <- which(scales == "Order")
+# Trigger for whether to alert that some entries should be propagated by
+# PropagateHeimVolumes.R instead. Start with FALSE; switches to TRUE if
+# triggered
+Heim.warning <- FALSE
 # interactive <- TRUE   # If want to watch updates in real time
 interactive <- FALSE
 if (interactive) par("ask" = TRUE) else par("ask" = FALSE)
 # log actions so can trace changes
-record.log <- TRUE
+# record.log <- TRUE
+record.log <- FALSE
 record.file <- "SizeLog.txt"
 if (record.log) cat("Changes made to body sizes on", today, ":\n\n", file = record.file, append = FALSE)
 (start.t <- Sys.time())
@@ -479,7 +484,16 @@ for (i in 1:nrow(out)) {
   
   # Ignore if no higher taxonomic information at all
   if (all(input[i, 2:10] == "")) next
-  
+
+  # Handling of entries where biovolume propagated using PropagateHeimVolumes.R
+  if (length(grep("approximation", input$History_Size[i])) > 0L) {
+    if (Heim.warning == FALSE) {
+      cat("At least one entry has sizes propagated using Heim, et al. (2015) biovolumes. Use PropagateHeimVolumes.R for these entries instead.\n")
+      Heim.warning <- TRUE
+    }
+    next
+  }
+    
   # Ignore if already coded at species, subgenus or genus level AND complete
   this.scale <- out$BodySizeScale[i]
   
