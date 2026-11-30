@@ -444,17 +444,24 @@ angle.30 <- sin(30 * pi / 180)
 angle.45 <- sin(45 * pi / 180)
 angle.60 <- sin(60 * pi / 180)
 proportions <- c(.25, (1 / 3), 0.5, (2 / 3), 0.75, 0.9, 2.0, 4.0, 5.0)
-AbsStratDist.text <- c("AP.", "T.", "DV.", "30 degrees (from horiz.) of AP, or half AP.", 
+AbsStratDist.text <- c("AP.", "T.", "DV.", 
+                       "30 degrees (from horiz.) of AP, or half AP.", 
                        "30 degrees (from horiz.) of T, or half T.", 
-                       "30 degrees (from horiz.) of DV, or half DV.", "45 degrees (from horiz.) of AP.", 
-                       "45 degrees (from horiz.) of T.", "45 degrees (from horiz.) of DV.", 
-                       "60 degrees (from horiz.) of AP.", "60 degrees (from horiz.) of T.", 
-                       "60 degrees (from horiz.) of DV.", "25% of AP.", "25% of T.", "25% of DV.", 
-                       "33% of AP.", "33% of T.", "33% of DV.", "50% of AP (or 30 degrees).", 
-                       "50% of T (or 30 degrees).", "50% of DV (or 30 degrees).", "66.7% of AP.", "66.7% of T.",
-                       "66.7% of DV.", "75% of AP.", "75% of T.", "75% of DV.", "90% of AP.", "90% of T.", 
-                       "90% of DV.", "200% of AP.", "200% of T.", "200% of DV.", "400% of AP.", "400% of T.",
-                       "400% of DV.")
+                       "30 degrees (from horiz.) of DV, or half DV.", 
+                       "45 degrees (from horiz.) of AP.", 
+                       "45 degrees (from horiz.) of T.", 
+                       "45 degrees (from horiz.) of DV.", 
+                       "60 degrees (from horiz.) of AP.", 
+                       "60 degrees (from horiz.) of T.", 
+                       "60 degrees (from horiz.) of DV.", "25% of AP.", 
+                       "25% of T.", "25% of DV.", "33% of AP.", "33% of T.", 
+                       "33% of DV.", "50% of AP (or 30 degrees).", 
+                       "50% of T (or 30 degrees).", "50% of DV (or 30 degrees).", 
+                       "66.7% of AP.", "66.7% of T.", "66.7% of DV.", 
+                       "75% of AP.", "75% of T.", "75% of DV.", "90% of AP.", 
+                       "90% of T.", "90% of DV.", "200% of AP.", "200% of T.", 
+                       "200% of DV.", "400% of AP.", "400% of T.", "400% of DV.", 
+                       "500% of AP.", "500% of T.", "500% of DV.")
 seq.AbsStratDist <- rep(seq.int(AbsStratDist.text), 2)
 # Choose what rank to end searching for relatives? (all ranks used). (The start
 # is defined below, based on whether there is a subgenus.)
@@ -464,7 +471,7 @@ AbsStratDist.scale.end <- which(scales == "Order")
 # Trigger for whether to alert that some entries should be propagated by
 # PropagateHeimVolumes.R instead. Start with FALSE; switches to TRUE if
 # triggered
-Heim.warning <- FALSE
+Heim.state <- FALSE     # Start with FALSE
 # interactive <- TRUE   # If want to watch updates in real time
 interactive <- FALSE
 if (interactive) par("ask" = TRUE) else par("ask" = FALSE)
@@ -487,9 +494,9 @@ for (i in 1:nrow(out)) {
 
   # Handling of entries where biovolume propagated using PropagateHeimVolumes.R
   if (length(grep("approximation", input$History_Size[i])) > 0L) {
-    if (Heim.warning == FALSE) {
+    if (Heim.state == FALSE) {
       cat("At least one entry has sizes propagated using Heim, et al. (2015) biovolumes. Use PropagateHeimVolumes.R for these entries instead.\n")
-      Heim.warning <- TRUE
+      Heim.state <- TRUE
     }
     next
   }
@@ -503,8 +510,8 @@ for (i in 1:nrow(out)) {
   
   # Set starting rank for finding relatives (genus if subgenus or tribe if
   # anything else)
-  scale.start <- ifelse(is.subgenus, which(scales == "Genus"), 
-                        which(scales == "Tribe"))
+  scale.start <- 
+    ifelse(is.subgenus, which(scales == "Genus"), which(scales == "Tribe"))
   missing <- any.missing(out[i, ], photo.cols, est.cols)
   number.missing <- length(missing$which)
   missing.strat <- is.na(out$AbsStratDistance[i])
@@ -596,9 +603,10 @@ for (i in 1:nrow(out)) {
     }
     
     change <- "maybe"
-    out$History_Size[i] <- paste("On", today, pre.text(missing), "in same", 
-                                 tolower(rel$size.sc), as.character(rel$rel[which(colnames(rel$rel) == 
-                                                                                    rel$size.sc)]), "of", rel$rel$BodyMeasureReference)
+    out$History_Size[i] <- 
+      paste("On", today, pre.text(missing), "in same", tolower(rel$size.sc), 
+            as.character(rel$rel[which(colnames(rel$rel) == rel$size.sc)]), 
+            "of", rel$rel$BodyMeasureReference)
   }
   
  
@@ -645,16 +653,18 @@ for (i in 1:nrow(out)) {
   if (missing.strat) {
     # ... if missing AbsStratDist but available via ALL best relatives (that are
     # within same order [end = 12] or lower resolution)
-    rels <- find.rel(x = out, i = i, start = scale.start, 
-                     end = AbsStratDist.scale.end, photo.cols = photo.cols, 
-                     est.cols = est.cols, sim.time = FALSE, all.3 = FALSE)$rel
+    rels <- 
+      find.rel(x = out, i = i, start = scale.start, 
+               end = AbsStratDist.scale.end, photo.cols = photo.cols, 
+               est.cols = est.cols, sim.time = FALSE, all.3 = FALSE)$rel
     rels.with.strats <- 0L
     if (!is.null(rels))
       rels.with.strats <- length(na.omit(rels$AbsStratDistance))
     if (missing.strat & rels.with.strats > 0L) {
       nr <- 1:nrow(rels)
-      poss.strats <- as.vector(na.omit(sapply(nr, function(nr) get.strat(out[i, ], 
-                                                                         rels[nr, ]))))
+      poss.strats <- 
+        as.vector(na.omit(sapply(nr, function(nr) 
+          get.strat(out[i, ], rels[nr, ]))))
       # Discard all if some aren't a canonical orientation (because ignored in 'get.strat')
       if (length(poss.strats) != rels.with.strats)
         poss.strats <- NA
@@ -690,12 +700,17 @@ for (i in 1:nrow(out)) {
                                  angle.60 * orig.ms, proportions %x% orig.ms)
     wh.m <- match(signif(out$AbsStratDistance[i], 3), signif(poss.dists, 3))
     if (out$History_Size[i] == "")
-      out$History_Size[i] <- paste0("AbsStratDist estimated ", today, " from ", 
-                                    AbsStratDist.text[seq.AbsStratDist[wh.m]], " Prior AbsStratDist was ", 
-                                    signif(input$AbsStratDistance[i], 3), ".") else
-                                      out$History_Size[i] <- paste0("AbsStratDist updated ", today, " from ",
-                                                                    AbsStratDist.text[seq.AbsStratDist[wh.m]], " Prior AbsStratDist was ", 
-                                                                    signif(input$AbsStratDistance[i], 3), ". ", out$History_Size[i])
+      out$History_Size[i] <- 
+        paste0("AbsStratDist estimated ", today, " from ", 
+               AbsStratDist.text[seq.AbsStratDist[wh.m]], 
+               " Prior AbsStratDist was ", signif(input$AbsStratDistance[i], 3), 
+               ".") else
+                 out$History_Size[i] <- 
+                  paste0("AbsStratDist updated ", today, " from ",
+                         AbsStratDist.text[seq.AbsStratDist[wh.m]], 
+                         " Prior AbsStratDist was ", 
+                         signif(input$AbsStratDistance[i], 3), ". ", 
+                         out$History_Size[i])
   }
   
   # Interactive mode (to observe how states are being propagated in real time).
@@ -703,11 +718,14 @@ for (i in 1:nrow(out)) {
   # simple change in date, and recalculations of ATD lengths. Note 'nums' is
   # updated to the index when excluded columns (i.e., hist.col and ATD.cols) are
   # removed.
-  changes.made <- ncol(better.all.equal(input[i, -c(hist.col, ATD.cols)],
-                                        out[i, -c(hist.col, ATD.cols)], sig.digits = 3, 
-                                        nums = c(photo.cols, AbsStratDist.col) - length(c(hist.col, ATD.cols)))) > 0L
+  changes.made <- 
+    ncol(better.all.equal(input[i, -c(hist.col, ATD.cols)], 
+                          out[i, -c(hist.col, ATD.cols)], sig.digits = 3,
+                          nums = c(photo.cols, AbsStratDist.col) - 
+                            length(c(hist.col, ATD.cols)))) > 0L
   if (interactive & changes.made) {
-    plot(1, 1, type = "n", bty = "n", xaxt = "n", yaxt = "n", xlab = "", ylab = "")
+    plot(1, 1, type = "n", bty = "n", xaxt = "n", yaxt = "n", xlab = "", 
+         ylab = "")
     text(1, 1, as.character(paste(out$Genus[i], out$Species[i])), cex = 2)
     cat(as.character(paste(out$Genus[i], out$Species[i])), "\n")
     # print(better.all.equal(input[i, ], out[i, ]))

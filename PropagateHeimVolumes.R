@@ -8,11 +8,18 @@
 ##    the vast majority are approximated by very close relatives), leaving this
 ##    for a future release.
 ##
+## 2. VERY IMPORTANT: This code uses IDNumber to match the entries in my
+##    database with those in Heim, et al.'s (2015). If the IDNumbers have
+##    changed since HeimShapePropagations.csv was created, the matches will be
+##    off. It would be better to use some other match, but that requires
+##    additional effort to mismatch homonyms. Not worth fixing here given used
+##    only rarely.
+##
 ################################################################################
 
 ## BASIC LOGIC -------------------------------------------------------------
 
-# A one-time (bespoke) code based on PropagateSizes.R that take Heim, et al.'s
+# A one-time (bespoke) code based on PropagateSizes.R that takes Heim, et al.'s
 # (2015) shape-based (cones and ellipses) biovolumes and rescales them using
 # relatives with known major axis (ATD) measurements to reverse engineer what
 # their original raw data measurements were.
@@ -353,17 +360,24 @@ angle.30 <- sin(30 * pi / 180)
 angle.45 <- sin(45 * pi / 180)
 angle.60 <- sin(60 * pi / 180)
 proportions <- c(.25, (1 / 3), 0.5, (2 / 3), 0.75, 0.9, 2.0, 4.0, 5.0)
-AbsStratDist.text <- c("AP.", "T.", "DV.", "30 degrees (from horiz.) of AP, or half AP.", 
+AbsStratDist.text <- c("AP.", "T.", "DV.", 
+                       "30 degrees (from horiz.) of AP, or half AP.", 
                        "30 degrees (from horiz.) of T, or half T.", 
-                       "30 degrees (from horiz.) of DV, or half DV.", "45 degrees (from horiz.) of AP.", 
-                       "45 degrees (from horiz.) of T.", "45 degrees (from horiz.) of DV.", 
-                       "60 degrees (from horiz.) of AP.", "60 degrees (from horiz.) of T.", 
-                       "60 degrees (from horiz.) of DV.", "25% of AP.", "25% of T.", "25% of DV.", 
-                       "33% of AP.", "33% of T.", "33% of DV.", "50% of AP (or 30 degrees).", 
-                       "50% of T (or 30 degrees).", "50% of DV (or 30 degrees).", "66.7% of AP.", "66.7% of T.",
-                       "66.7% of DV.", "75% of AP.", "75% of T.", "75% of DV.", "90% of AP.", "90% of T.", 
-                       "90% of DV.", "200% of AP.", "200% of T.", "200% of DV.", "400% of AP.", "400% of T.",
-                       "400% of DV.")
+                       "30 degrees (from horiz.) of DV, or half DV.", 
+                       "45 degrees (from horiz.) of AP.", 
+                       "45 degrees (from horiz.) of T.", 
+                       "45 degrees (from horiz.) of DV.", 
+                       "60 degrees (from horiz.) of AP.", 
+                       "60 degrees (from horiz.) of T.", 
+                       "60 degrees (from horiz.) of DV.", "25% of AP.", 
+                       "25% of T.", "25% of DV.", "33% of AP.", "33% of T.", 
+                       "33% of DV.", "50% of AP (or 30 degrees).", 
+                       "50% of T (or 30 degrees).", "50% of DV (or 30 degrees).", 
+                       "66.7% of AP.", "66.7% of T.", "66.7% of DV.", 
+                       "75% of AP.", "75% of T.", "75% of DV.", "90% of AP.", 
+                       "90% of T.", "90% of DV.", "200% of AP.", "200% of T.", 
+                       "200% of DV.", "400% of AP.", "400% of T.", "400% of DV.", 
+                       "500% of AP.", "500% of T.", "500% of DV.")
 seq.AbsStratDist <- rep(seq.int(AbsStratDist.text), 2)
 # Choose what rank to end searching for relatives? (all ranks used). (The start
 # is defined below, based on whether there is a subgenus.)
@@ -375,6 +389,7 @@ interactive <- FALSE
 if (interactive) par("ask" = TRUE) else par("ask" = FALSE)
 # log actions so can trace changes
 record.log <- TRUE
+# record.log <- FALSE
 record.file <- "SizeLog_Heim.txt"
 if (record.log) cat("Changes made to body sizes on", today, ":\n\n", file = record.file, append = FALSE)
 (start.t <- Sys.time())
