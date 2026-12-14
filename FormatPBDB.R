@@ -553,10 +553,11 @@ non.marine[1:40]
 # Most tetrapods are terrestrial, so remove by default:
 tetrapods <- c("Mammalia", "Reptilia", "Amphibia", "Aves", "Synapsida")
 
-# Then add back in the known marine tetrapods, the sole marine amphibian
-# (Trematosauridae), and some known marine xiphosuran, pterosaur, decapod, bird,
-# early tetrapod, etc. taxa that are otherwise typically non-marine (and may
-# have been removed in taxa above). WoRMS relied on heavily for extant taxa.
+# Then add back in the known marine tetrapods, the sole marine amphibians
+# (Trematosauridae and Gerrothorax), and some known marine xiphosuran,
+# pterosaur, decapod, bird, early tetrapod, etc. taxa that are otherwise
+# typically non-marine (and may have been removed in taxa above). WoRMS relied
+# on heavily for extant taxa.
 marine.exceptions <- read.csv(file = "marine_exceptions.csv", header = FALSE)[, 1]
 length(marine.exceptions)
 marine.exceptions[1:40]
@@ -949,7 +950,8 @@ dim(post)
 #     superorder Sauropterygia. (For placodonts, also place suborders
 #     Cyamodontoidea and Placodontoidea as superfamilies. For nothosaurs, treat
 #     order Nothosauria as a superfamily.) Maintain unranked clade Pistosauria
-#     as an eosauropterygian suborder.
+#     as an eosauropterygian suborder. Treat unranked Eutemnospondyli as 
+#     suborder and unranked Stereospondyli as infraorder.
 
 #  j. Use (only) the following subphylum names for (primarily marine) taxa:
 
@@ -1548,6 +1550,8 @@ dim(post)
 #     Astacoidea, Parastacoidea, and Protastacoidea) and unranked clade Homarida
 #     as a section (including Enoplometopoidea, Nephropoidea, Stenochiroidea,
 #     and genus Trentastacus).
+
+# bi. Treat infraphylum Xenoturbellida (redundantly) as both a class and order.
 
 # (6) Run code in "IDBadHigherTaxa.R" to identify taxa that are not consistently
 #     parented, such as a family in my database parented to a superfamily that
